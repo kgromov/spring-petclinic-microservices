@@ -6,9 +6,14 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class OwnerEntityMapper implements Mapper<OwnerRequest, Owner> {
+    @Override
+    public Owner map(OwnerRequest request) {
+        return this.map(request, new Owner());
+    }
+
     // This is done by hand for simplicity purpose. In a real life use-case we should consider using MapStruct.
     @Override
-    public Owner map(final Owner owner, final OwnerRequest request) {
+    public Owner map(final OwnerRequest request, final Owner owner) {
         owner.setAddress(request.address());
         owner.setCity(request.city());
         owner.setTelephone(request.telephone());

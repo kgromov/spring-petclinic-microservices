@@ -57,7 +57,7 @@ class OwnerResource {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Owner createOwner(@Valid @RequestBody OwnerRequest ownerRequest) {
-        Owner owner = ownerEntityMapper.map(new Owner(), ownerRequest);
+        Owner owner = ownerEntityMapper.map(ownerRequest, new Owner());
         return ownerRepository.save(owner);
     }
 
@@ -85,7 +85,7 @@ class OwnerResource {
     public void updateOwner(@PathVariable("ownerId") @Min(1) int ownerId, @Valid @RequestBody OwnerRequest ownerRequest) {
         final Owner ownerModel = ownerRepository.findById(ownerId).orElseThrow(() -> new ResourceNotFoundException("Owner " + ownerId + " not found"));
 
-        ownerEntityMapper.map(ownerModel, ownerRequest);
+        ownerEntityMapper.map(ownerRequest, ownerModel);
         log.info("Saving owner {}", ownerModel);
         ownerRepository.save(ownerModel);
     }
